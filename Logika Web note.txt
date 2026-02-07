@@ -1,0 +1,20 @@
+Jika sudah checkbox maka tugas akan masuk
+kategori sudah selesai
+
+A. Logika filter Berlangsung dan Telah Selesai:
+
+-Jika klik btn 'Berlangsung' => {tampilkan div 'Aktif'} dan tampilkan data tugas yang belum selesai
+
+-Jika klik btn 'Berlangsung' => {tampilkan div 'Selesai'} dan tampilkan
+data tugas yang sudah selesai 
+
+B. Matrix Eisenhower (Div Home):
+
+-jika prioritas = 'URGEN & PENTING' => Data tugas masuk div 'Urgen & Penting'
+
+-jika prioritas = 'TIDAK URGEN & PENTING' => Data tugas masuk div 'Tidak Urgen & Penting'
+
+-jika prioritas = 'URGEN & TIDAK PENTING' => Data tugas masuk div 'Urgen & Tidak Penting'
+
+-jika prioritas = 'TIDAK URGEN & TIDAK PENTING' => Data tugas masuk div 'Tidak Urgen & Tidak Penting' 
+

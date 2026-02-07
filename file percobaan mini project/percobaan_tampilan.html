@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daftar Tugas</title>
+
+  <style>
+    .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      /* margin: 10px 0; */
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 90%;
+      margin: auto;
+      background-color: rgb(236, 236, 236);
+    }
+
+    .task-card {
+      margin: auto;
+      background-color: rgb(128, 128, 128);
+      padding: 2%;
+      width: 50%;
+      /* margin-bottom: 20px; */
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h2>Daftar Tugas</h2>
+
+
+<div id="list"></div>
+
+<script>
+
+// Ambil data dari LocalStorage
+const data = JSON.parse(localStorage.getItem("data")) || [];
+
+// Tampilkan ke card
+const list = document.getElementById("list");
+
+list.innerHTML = data.map(d => `
+  <div class="task-card">
+    <h3><span>I.</span> ${d.prioritas}</h3><hr>
+    <div class="card">
+      <h4>Prioritas: ${d.prioritas}</h4>
+      <h3>${d.teks}</h3>
+      <h4>Tanggal: ${d.tanggal}</h4>
+      <p>${d.deskripsi}</p>
+    </div>
+  </div>
+`).join("");
+
+</script>
+
+</body>
+</html>

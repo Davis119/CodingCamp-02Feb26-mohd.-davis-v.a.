@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="h-screen flex items-end justify-center pb-10 bg-gray-100">
+
+<!-- WRAPPER -->
+<div class="relative">
+
+  <!-- BUTTON -->
+  <button onclick="toggleMenu(event)"
+          class="cursor-pointer">
+    <img src="https://i.pravatar.cc/40"
+         class="w-12 h-12 rounded-full border">
+  </button>
+
+  <!-- DROP-UP MENU -->
+  <div id="menu"
+       class="hidden absolute bottom-full mb-3 left-1/2 -translate-x-1/2
+              w-56 bg-white rounded-xl shadow-lg border
+              p-4 transform scale-95 opacity-0
+              transition duration-200">
+
+    <div class="text-center mb-3">
+      <p class="font-semibold">Davis</p>
+      <p class="text-sm text-gray-500">davis@email.com</p>
+    </div>
+
+    <hr class="my-2">
+
+    <button class="block w-full text-left px-2 py-2 hover:bg-gray-100 rounded">
+      👤 Profil
+    </button>
+
+    <button class="block w-full text-left px-2 py-2 hover:bg-gray-100 rounded">
+      ⚙️ Pengaturan
+    </button>
+
+    <button class="block w-full text-left px-2 py-2 hover:bg-red-100 text-red-500 rounded">
+      🚪 Logout
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+const menu = document.getElementById("menu");
+
+function toggleMenu(e){
+  e.stopPropagation();
+
+  menu.classList.toggle("hidden");
+
+  setTimeout(() => {
+    menu.classList.toggle("scale-95");
+    menu.classList.toggle("opacity-0");
+  }, 10);
+}
+
+// Klik luar tutup
+document.addEventListener("click", () => {
+  menu.classList.add("hidden");
+  menu.classList.add("scale-95");
+  menu.classList.add("opacity-0");
+});
+</script>
+
+</body>
+</html>

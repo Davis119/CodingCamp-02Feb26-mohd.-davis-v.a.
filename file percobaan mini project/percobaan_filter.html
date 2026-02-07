@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+/* Style card */
+.card {
+  padding: 20px;
+  margin: 10px;
+  background: lightblue;
+  display: none; /* disembunyikan dulu */
+}
+
+/* class untuk menampilkan */
+.show {
+  display: block;
+}
+
+/* tombol */
+button {
+  padding: 10px;
+  margin: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Filter 2 Tombol</h2>
+
+<!-- Tombol filter -->
+<button onclick="filterData('buah')">Buah</button>
+<button onclick="filterData('sayur')">Sayur</button>
+
+<!-- Data -->
+<div class="card buah">Apel</div>
+<div class="card buah">Mangga</div>
+<div class="card sayur">Wortel</div>
+<div class="card sayur">Bayam</div>
+
+<script>
+
+function filterData(kategori) {
+  let cards = document.getElementsByClassName("card");
+
+  for (let i = 0; i < cards.length; i++) {
+
+    // sembunyikan semua dulu
+    cards[i].classList.remove("show");
+
+    // tampilkan jika cocok
+    if (cards[i].classList.contains(kategori)) {
+      cards[i].classList.add("show");
+    }
+
+  }
+}
+
+</script>
+
+</body>
+</html>

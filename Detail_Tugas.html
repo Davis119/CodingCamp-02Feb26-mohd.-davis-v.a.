@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Tugas</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  input[type="date"] {
+  padding: 10px;
+  border: 2px solid black;
+  border-radius: 8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- <h1>Detail Tugas Page</h1> -->
+
+<form id="formTugas">
+
+  <!-- PRIORITAS -->
+  <!-- <p>Prioritas:</p> -->
+
+   <div class="flex flex-row items-center justify-center gap-1 mt-[4vw]">
+
+    <!-- Tinggi -->
+    <label class="cursor-pointer">
+      <input type="radio" name="lvl_prioritas" value="URGEN & PENTING" class="peer hidden">
+      <div class="flex items-center gap-2 px-3 py-2 border rounded 
+                  transition-all duration-200
+                hover:bg-[#DB2020]
+                hover:text-[#d0d2d6]
+                peer-checked:bg-[#DB2020]
+                peer-checked:text-white">
+        <img src="/Icon/List Icon.png" alt=""> Urgen & Penting
+      </div>
+    </label>
+
+    <!-- Sedang -->
+    <label class="cursor-pointer">
+      <input type="radio" name="lvl_prioritas" value="URGEN & TIDAK PENTING" class="peer hidden">
+      <div class="flex items-center gap-2 px-3 py-2 border rounded 
+                  transition-all duration-200
+                hover:bg-orange-400
+                hover:text-[#d0d2d6]
+                peer-checked:bg-orange-500
+                peer-checked:text-white">
+        <img src="/Icon/List Icon.png" alt=""> Urgen & Tidak Penting
+      </div>
+    </label>
+
+    <!-- Rendah -->
+    <label class="cursor-pointer">
+      <input type="radio" name="lvl_prioritas" value="TIDAK URGEN & PENTING" class="peer hidden">
+      <div class="flex items-center gap-2 px-3 py-2 border rounded 
+                  transition-all duration-200
+                hover:bg-[#11BBFF]
+                hover:text-[#d0d2d6]
+                peer-checked:bg-blue-500
+                peer-checked:text-white">
+        <img src="/Icon/List Icon.png" alt=""> Tidak Urgen & Penting
+      </div>
+    </label>
+
+    <!-- Sangat Rendah -->
+    <label class="cursor-pointer">
+      <input type="radio" name="lvl_prioritas" value="TIDAK URGEN & TIDAK PENTING" class="peer hidden">
+      <div class="flex items-center gap-2 px-3 py-2 border rounded
+            transition-all duration-200
+            hover:bg-green-600
+            hover:text-[#d0d2d6]
+            peer-checked:bg-green-700
+            peer-checked:text-white">
+
+        <img src="/Icon/List Icon.png" alt=""> Tidak Urgen & Tidak Penting
+      </div>
+    </label>
+
+  </div>
+
+  <!-- TANGGAL -->
+  <input type="date" id="setDate_Tugas" class="text-lg ml-[30vw] mt-[1.3vw]"><br><br>
+
+  <!-- KEGIATAN -->
+  <input type="text" id="inputTugas" placeholder="Hal yang ingin dilakukan?" 
+  class="text-2xl border-2 border-black p-3 w-[40%] ml-[30vw]"><br><br>
+
+  <!-- DESKRIPSI -->
+  <textarea id="detail-kegiatan" placeholder="Deskripsi............................" 
+  class="text-lg border-2 border-black p-3 w-[40%] ml-[30vw]"></textarea><br><br>
+
+  <!-- BUTTON -->
+  <button type="submit" class="block text-lg border-2 
+  border-[#596cfa] p-3 w-[20%] mx-auto rounded-2xl 
+  hover:bg-[#596cfa] hover:text-white transition">Simpan</button><br>
+  <!-- <button type="button" onclick="hapusTerakhir()">Hapus Terakhir</button> -->
+
+</form>
+
+<hr>
+
+<h3 class="text-center text-xl mt-[1vw] mb-[1vw]">Daftar Tugas:</h3>
+<p id="output-kegiatan"></p>
+
+ <!-- NAVBAR -->
+<nav class=" bottom-0 left-0 w-full pb-[3%]">
+  <div class="flex items-center justify-center gap-[10vw]">
+
+    <a href="index.html">
+      <img src="Icon/mdi_task-auto (1).png">
+    </a>
+
+    <a href="Detail_Tugas.html">
+      <img src="Icon/Group 2.png">
+    </a>
+
+    <!-- WRAPPER PROFILE -->
+    <div class="relative">
+
+      <button onclick="toggleMenu(event)" class="cursor-pointer">
+        <img src="Icon/Vector (1).png">
+      </button>
+
+      <!-- DROP-UP MENU -->
+      <div id="menu"
+           class="hidden absolute bottom-full mb-3 left-1/2 -translate-x-1/2
+                  w-56 bg-white rounded-xl shadow-lg border
+                  p-4 transform scale-95 opacity-0
+                  transition duration-200">
+
+        <div class="text-center mb-3">
+          <p class="font-semibold">Davis</p>
+          <p class="text-sm text-gray-500">
+            davis@email.com
+          </p>
+        </div>
+
+        <hr class="my-2">
+
+        <button class="block w-full text-left px-2 py-2 hover:bg-gray-100 rounded">
+          👤 Profile Page
+        </button>
+
+        <button class="block w-full text-left px-2 py-2 hover:bg-gray-100 rounded">
+          ⚙️ Pengaturan
+        </button>
+
+        <button class="block w-full text-left px-2 py-2 hover:bg-red-100 text-red-500 rounded">
+          🚪 Logout
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<script src="/js/Detail_Tugas.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* INPUT */
+input {
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+}
+
+/* MATRIX */
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.box {
+  background: lightblue;
+  padding: 20px;
+}
+
+/* ===== TABLET/DESKTOP ===== */
+@media (min-width: 768px) {
+
+  .container {
+    flex-direction: row;
+  }
+
+  .matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+      border: 1px solid #ccc;
+      padding: 15px;
+      /* margin: 10px 0; */
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 90%;
+      margin: auto;
+      background-color: rgb(236, 236, 236);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <input placeholder="Tulis tugas...">
+  <input placeholder="Prioritas...">
+</div>
+
+<div class="matrix">
+  <div id="div-urgen&penting" class="box"><h3>Tugas 1</h3><hr></div>
+  <div id="div-tidak-urgen&penting" class="box"><h3>Tugas 2</h3><hr></div>
+  
+  <div class="box"><h3>Tugas 3</h3><hr><br>
+    <div id="div-urgen&tidak-penting"></div>
+    </div>
+    
+  <div id="div-tidak-urgen&tidak-penting" class="box"><h3>Tugas 4</h3><hr></div>
+</div>
+
+<script>
+    // Ambil data dari LocalStorage
+const data = JSON.parse(localStorage.getItem("data")) || [];
+
+// Tampilkan ke card
+const list1 = document.getElementById("div-urgen&penting");
+const list2 = document.getElementById("div-tidak-urgen&penting");
+const list3 = document.getElementById("div-urgen&tidak-penting");
+const list4 = document.getElementById("div-tidak-urgen&tidak-penting");
+
+list1.innerHTML = data.filter(d => d.prioritas === "URGEN & PENTING").map(d => `
+
+      <h4>Prioritas: ${d.prioritas}</h4>
+      <h3>${d.teks}</h3>
+      <h4>Tanggal: ${d.tanggal}</h4>
+      <p>${d.deskripsi}</p>`).join("");
+
+list2.innerHTML = data.filter(d => d.prioritas === "TIDAK URGEN & PENTING").map(d => `
+
+      <h4>Prioritas: ${d.prioritas}</h4>
+      <h3>${d.teks}</h3>
+      <h4>Tanggal: ${d.tanggal}</h4>
+      <p>${d.deskripsi}</p>`).join("");
+
+list3.innerHTML = data.filter(d => d.prioritas === "URGEN & TIDAK PENTING").map(d => `
+
+      <div class="card">
+      <h4>Prioritas: ${d.prioritas}</h4>
+        <h3>${d.teks}</h3>
+    </div>`).join("");
+
+list4.innerHTML = data.filter(d => d.prioritas === "TIDAK URGEN & TIDAK PENTING").map(d => `
+
+      <div class="card">
+      <h4>Prioritas: ${d.prioritas}</h4>
+      <h3>${d.teks}</h3>
+      <h4>Tanggal: ${d.tanggal}</h4>
+      <p>${d.deskripsi}</p>
+    </div>`).join("");
+
+
+</script>
+
+</body>
+</html>

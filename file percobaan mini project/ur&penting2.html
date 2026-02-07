@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
+    <title>To Do</title>
+    <style>
+        .card {
+        background-color: #C0C0C0;
+        display: grid;
+        grid-template-columns: 1fr;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 20px;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 768px;
+        display: none;
+        }
+
+        /* class untuk menampilkan */
+        .show {
+        display: block;
+        }
+    </style>
+</head>
+<body>
+    <h3 id="date" class="text-center text-[1.25em] mt-[1.1%]"></h3><br>
+    <div class="text-center">
+        <h1 class="text-[1.875em] mb-5"><B>URGEN & PENTING</B></h1>
+    </div>
+    <div class="flex items-center justify-center gap-4">
+        <button class="bg-blue-500 text-white text-lg px-4 py-2 rounded-lg hover:bg-blue-600" onclick="filter('berlangsung')">
+        Berlangsung</button>
+        <button class="bg-blue-500 text-white text-lg px-4 py-2 rounded-lg hover:bg-blue-600" onclick="filter('selesai')">
+        Telah Selesai</button>
+    </div>
+    <!-- MATRIX -->
+    <div class="card berlangsung">
+    
+        <h3 class="text-center font-medium text-2xl mb-4">
+            Berlangsung
+        </h3>
+        <hr>
+
+        <!-- CONTAINER DINAMIS -->
+        <div id="div-berlangsung"></div>
+
+    </div>
+
+        <div class="card selesai">
+    
+        <h3 class="text-center font-medium text-2xl mb-4">
+            Selesai
+        </h3>
+        <hr>
+
+        <!-- CONTAINER DINAMIS -->
+        <div id="div-selesai" class="container-selesai"></div>
+
+    </div>
+
+         <nav class="flex flex-row items-center justify-center gap-[10vw] fixed bottom-0 left-0 w-full pb-[0.5%] mt-[3vw]">
+            <a href="Home.html"><img src="Icon/mdi_task-auto (1).png" alt=""></a>
+            <a href="Detail_Tugas.html"><img src="Icon/Group 2.png" alt=""></a>
+            <a href=""><img src="Icon/Vector (1).png" alt=""></a>
+        </nav>
+
+    <script src="/js/Urgen & Penting.js"></script>
+</body>
+</html>

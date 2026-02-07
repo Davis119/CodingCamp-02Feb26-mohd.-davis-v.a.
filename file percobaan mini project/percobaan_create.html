@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Detail Tugas</title>
+</head>
+<body>
+    <h1>Detail Tugas Page</h1>
+        <input type="radio" id="Tinggi" name="lvl_prioritas" value="TINGGI">
+        <label for="Tinggi">TINGGI</label><br>
+        <input type="radio" id="Sedang" name="lvl_prioritas" value="SEDANG">
+        <label for="Sedang">SEDANG</label><br>
+        
+        <input type="radio" id="Rendah" name="lvl_prioritas" value="RENDAH">
+        <label for="Rendah">RENDAH</label><br>
+        <input type="radio" id="SangatRendah" name="lvl_prioritas" value                  ="SANGAT RENDAH">
+        <label for="Sangat Rendah">SANGAT RENDAH</label><br>
+
+        <label for="setDate_Tugas"><img src="Icon/fluent-mdl2_date-time.png" alt=""></label>
+        <input type="date" id="setDate_Tugas" name="setDate_Tugas">
+        
+        <!-- <input type="submit"> -->
+         <button onclick="hapus(data[data.length - 1]?.id)">Hapus</button><br>
+
+         <input type="text" id="inputTugas" placeholder="Hal yang ingin dilakukan">
+         
+         <br><textarea name="detail-kegiatan" id="detail-kegiatan" placeholder="deskripsi"></textarea><br>
+         <button onclick="tambahTugas()">Simpan</button><br><br>
+
+         <p id="output-prioritas"></p>
+         <p id="output-tanggal"></p>
+         <p id="output-deskripsi"></p>
+         <p id="output-kegiatan"></p>
+    
+         <script>
+          let data = JSON.parse(localStorage.getItem("data")) || [];
+          // let data = [];
+
+          // ===== CREATE =====
+          function tambahTugas() {
+            const input = document.getElementById("inputTugas").value;
+            const pilih = document.querySelector('input[name="lvl_prioritas"]:checked');
+            const date_tugas = document.getElementById("setDate_Tugas").value;
+            const deskripsi = document.getElementById("detail-kegiatan").value;
+
+            if (!input.trim() || !date_tugas || !deskripsi.trim() || !pilih) {
+              alert("Semua field harus diisi!");
+              return;
+            }
+            
+            const tugas = {
+              // date: date_tugas,
+              id: Date.now(),
+              teks: input,
+              prioritas: pilih.value,
+              tanggal: date_tugas,
+              deskripsi: deskripsi
+            };
+
+            data.push(tugas);
+            // simpan();
+            tampilkan();
+            simpan();
+          }
+
+          // ===== READ =====
+          function tampilkan() {
+          const output = document.getElementById("output-kegiatan");
+
+          output.innerHTML = data
+            .map(one_data => `${one_data.teks} - ${one_data.prioritas} - ${one_data.tanggal} - ${one_data.deskripsi}`)
+            .join("<br>");
+        }
+
+        // ===== DELETE =====
+        // function hapus(id) {
+        //   data = data.filter(d => d.id !== id);
+        //   simpan();
+        //   tampilkan();
+        // }
+
+        // ===== SIMPAN KE STORAGE =====
+          function simpan() {
+            localStorage.setItem("data", JSON.stringify(data));
+          }
+          // load awal
+          tampilkan();
+         </script>
+</body>
+</html>

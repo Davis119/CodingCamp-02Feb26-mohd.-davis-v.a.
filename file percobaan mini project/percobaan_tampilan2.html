@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>To Do Mini</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 p-10">
+
+<h1 class="text-3xl font-bold mb-6">To Do List</h1>
+
+<!-- INPUT -->
+<div class="mb-6">
+  <input id="inputTugas" 
+    class="border p-2 rounded w-64"
+    placeholder="Tambah tugas...">
+
+  <button onclick="tambahTugas()" 
+    class="bg-blue-500 text-white px-4 py-2 rounded ml-2">
+    Tambah
+  </button>
+</div>
+
+<!-- AKTIF -->
+<h2 class="text-xl font-semibold">📌 Tugas Aktif</h2>
+<div id="aktif" class="space-y-2 mb-6"></div>
+
+<!-- SELESAI -->
+<h2 class="text-xl font-semibold">✅ Tugas Selesai</h2>
+<div id="selesai" class="space-y-2"></div>
+
+<script>
+let data = [
+  { teks: "Ambil Laundry", selesai: false },
+  { teks: "Belanja", selesai: false }
+];
+
+function tambahTugas() {
+  const input = document.getElementById("inputTugas");
+
+  if (!input.value) return;
+
+  data.push({
+    teks: input.value,
+    selesai: false
+  });
+
+  input.value = "";
+  render();
+}
+
+function toggleSelesai(index) {
+  data[index].selesai = !data[index].selesai;
+  render();
+}
+
+function render() {
+  const aktifDiv = document.getElementById("aktif");
+  const selesaiDiv = document.getElementById("selesai");
+
+  aktifDiv.innerHTML = data
+    .map((d,i) => !d.selesai ? `
+      <div class="bg-white p-3 rounded shadow flex justify-between">
+        <h3>${d.teks}</h3>
+        <input type="checkbox"
+          onchange="toggleSelesai(${i})">
+      </div>
+    ` : "")
+    .join("");
+
+  selesaiDiv.innerHTML = data
+    .map((d,i) => d.selesai ? `
+      <div class="bg-green-100 p-3 rounded shadow flex justify-between">
+        <h3 class="line-through text-gray-500">
+          ${d.teks}
+        </h3>
+        <input type="checkbox" checked
+          onchange="toggleSelesai(${i})">
+      </div>
+    ` : "")
+    .join("");
+}
+
+render();
+</script>
+
+</body>
+</html>

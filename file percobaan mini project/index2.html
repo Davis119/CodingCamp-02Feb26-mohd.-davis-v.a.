@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+/* CONTAINER */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* INPUT */
+input {
+  padding: 12px;
+  width: 100%;
+  font-size: 16px;
+}
+
+/* MATRIX */
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.box {
+  background: lightblue;
+  padding: 20px;
+}
+
+/* ===== TABLET/DESKTOP ===== */
+@media (min-width: 768px) {
+
+  .container {
+    flex-direction: row;
+  }
+
+  .matrix {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <input placeholder="Tulis tugas...">
+  <input placeholder="Prioritas...">
+</div>
+
+<div class="matrix">
+  <div class="box">Tugas 1</div>
+  <div class="box">Tugas 2</div>
+  <div class="box">Tugas 3</div>
+  <div class="box">Tugas 4</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detail Tugas</title>
+</head>
+
+<body>
+
+<h1>Detail Tugas Page</h1>
+
+<form id="formTugas">
+
+  <!-- PRIORITAS -->
+  <p>Prioritas:</p>
+
+  <input type="radio" name="lvl_prioritas" value="URGEN & PENTING"> TINGGI<br>
+  <input type="radio" name="lvl_prioritas" value="TIDAK URGEN & PENTING"> SEDANG<br>
+  <input type="radio" name="lvl_prioritas" value="URGEN & TIDAK PENTING"> RENDAH<br>
+  <input type="radio" name="lvl_prioritas" value="TIDAK URGEN & TIDAK PENTING"> SANGAT RENDAH<br><br>
+
+  <!-- TANGGAL -->
+  <input type="date" id="setDate_Tugas"><br><br>
+
+  <!-- KEGIATAN -->
+  <input type="text" id="inputTugas" placeholder="Hal yang ingin dilakukan"><br><br>
+
+  <!-- DESKRIPSI -->
+  <textarea id="detail-kegiatan" placeholder="Deskripsi"></textarea><br><br>
+
+  <!-- BUTTON -->
+  <button type="submit">Simpan</button>
+  <button type="button" onclick="hapusTerakhir()">Hapus Terakhir</button>
+
+</form>
+
+<hr>
+
+<h3>Daftar Tugas:</h3>
+<p id="output-kegiatan"></p>
+
+<script>
+
+let data = JSON.parse(localStorage.getItem("data")) || [];
+
+// ===== SUBMIT FORM =====
+document.getElementById("formTugas")
+  .addEventListener("submit", function(e) {
+
+  e.preventDefault(); // mencegah reload
+
+  const input = document.getElementById("inputTugas").value;
+  const pilih = document.querySelector('input[name="lvl_prioritas"]:checked');
+  const date_tugas = document.getElementById("setDate_Tugas").value;
+  const deskripsi = document.getElementById("detail-kegiatan").value;
+
+  if (!input.trim() || !date_tugas || !deskripsi.trim() || !pilih) {
+    alert("Semua field harus diisi!");
+    return;
+  }
+
+  const tugas = {
+    id: Date.now(),
+    teks: input,
+    prioritas: pilih.value,
+    tanggal: date_tugas,
+    deskripsi: deskripsi
+  };
+
+  data.push(tugas);
+
+  simpan();
+  tampilkan();
+
+  // reset form
+  this.reset();
+});
+
+// ===== DELETE =====
+function hapus(id) {
+  data.splice(data.findIndex(d => d.id === id), 1);
+
+  simpan();
+  tampilkan();
+}
+
+// ===== READ =====
+function tampilkan() {
+  const output = document.getElementById("output-kegiatan");
+
+  output.innerHTML = data
+    .map(t => `${t.teks} - ${t.prioritas} - ${t.tanggal} - ${t.deskripsi} -  <button onclick="hapus(${t.id})">Hapus</button>`)
+    .join("<br>");
+}
+
+// ===== DELETE TERAKHIR =====
+function hapusTerakhir() {
+  data.pop();
+  simpan();
+  tampilkan();
+}
+
+// ===== SIMPAN =====
+function simpan() {
+  localStorage.setItem("data", JSON.stringify(data));
+}
+
+// load awal
+tampilkan();
+
+</script>
+
+</body>
+</html>

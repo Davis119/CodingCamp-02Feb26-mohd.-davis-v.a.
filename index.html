@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="/css/style.css">
+    <title>To Do</title>
+    <style>
+        /* BOX KUADRAN */
+        .box {
+        background: #dfe1ed;
+        padding: 10px;
+        border-radius: 8px;
+        min-height: 150px;
+        max-height: 150px;
+        /* overflow-y: auto; */
+        overflow-y: hidden;
+        }
+
+        .box:hover { background: #d3d7e0; }
+
+        .box h3 {
+        margin-top: 0;
+        }
+
+        /* WARNA PRIORITAS */
+        .ui { border-left: 6px solid red; }
+        .nui { border-left: 6px solid blue; }
+        .uni { border-left: 6px solid orange; }
+        .nuni { border-left: 6px solid green; }
+
+
+    </style>
+</head>
+<body>
+    <h3 id="date" class="text-center text-[1.25em] mt-[1.1%]">Home Page</h3><br>
+    <div class="text-center">
+        <h2 class="text-[1.5em]">Hallo, Davis</h2>
+        <h1 class="text-[1.875em]"><b>Kamu Punya</b> <span id="jml-tugas"></span> Tugas <b>Hari ini</b></h1>
+    </div>
+
+    <!-- MATRIX -->
+  <div class="grid grid-cols-2 gap-2.5 mt-5 mx-auto max-w-5xl">
+
+        <a href="Urgen & Penting.html">
+            <div class="box ui">
+            <h3 class="prioritas-tugas"><span>I.</span> Urgen & Penting</h3><hr>
+            <div id="div-urgen&penting"></div>
+            </div>
+        </a>
+
+        <a href="Tidak Urgen & Penting.html">
+            <div class="box nui">
+            <h3 class="prioritas-tugas"><span>II.</span> Tidak Urgen & Penting</h3><hr>
+            <div id="div-tidak-urgen&penting"></div>
+            </div>
+        </a>
+
+        <a href="Urgen & Tidak Penting.html">
+            <div class="box uni">
+            <h3 class="prioritas-tugas"><span>III.</span> Urgen & Tidak Penting</h3><hr>
+            <div id="div-urgen&tidak-penting"></div>
+            </div>
+        </a>
+
+        <a href="Tidak Urgen & Tidak Penting.html">
+            <div class="box nuni">
+            <h3 class="prioritas-tugas"><span>IV.</span> Tidak Urgen & Tidak Penting</h3><hr>
+            <div id="div-tidak-urgen&tidak-penting"></div>
+            </div>
+        </a>
+  </div>
+
+         <!-- NAVBAR -->
+<nav class="flex flex-row items-center justify-center gap-[10vw] fixed bottom-0 left-0 w-full pb-[0.5%] mt-[3vw]">
+  <div class="flex items-center justify-center gap-[10vw]">
+
+    <a href="Home.html">
+      <img src="Icon/mdi_task-auto (1).png">
+    </a>
+
+    <a href="Detail_Tugas.html">
+      <img src="Icon/Group 2.png">
+    </a>
+
+    <!-- WRAPPER PROFILE -->
+    <div class="relative">
+
+      <button onclick="toggleMenu(event)" class="cursor-pointer">
+        <img src="Icon/Vector (1).png">
+      </button>
+
+      <!-- DROP-UP MENU -->
+      <div id="menu"
+           class="hidden absolute bottom-full mb-3 left-1/2 -translate-x-1/2
+                  w-56 bg-white rounded-xl shadow-lg border
+                  p-4 transform scale-95 opacity-0
+                  transition duration-200">
+
+        <div class="text-center mb-3">
+          <p class="font-semibold">Davis</p>
+          <p class="text-sm text-gray-500">
+            davis@email.com
+          </p>
+        </div>
+
+        <hr class="my-2">
+
+        <button class="block w-full text-left px-2 py-2 hover:bg-gray-100 rounded">
+          👤 Profile Page
+        </button>
+
+        <button class="block w-full text-left px-2 py-2 hover:bg-gray-100 rounded">
+          ⚙️ Pengaturan
+        </button>
+
+        <button class="block w-full text-left px-2 py-2 hover:bg-red-100 text-red-500 rounded">
+          🚪 Logout
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+    <script src="/js/Home.js"></script>
+</body>
+</html>
